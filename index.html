@@ -13,8 +13,12 @@
   <meta property="og:title" content="Muhammad Reinaldy Hermawan | Android Engineer" />
   <meta property="og:description" content="Android & Android TV engineer behind streaming, banking and transport apps across Indonesia." />
   <meta property="og:url" content="https://aldyhermawan1.github.io/" />
-  <meta property="og:image" content="https://aldyhermawan1.github.io/assets/maxstream.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://aldyhermawan1.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Muhammad Reinaldy Hermawan, Android Engineer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://aldyhermawan1.github.io/" />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='white'%3ERH%3C/text%3E%3C/svg%3E" />
 
@@ -61,6 +65,7 @@
       --amber-soft: rgba(251, 191, 36, 0.12);
       --shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
       --nav-bg: rgba(11, 17, 32, 0.85);
+      --brand-grad: linear-gradient(135deg, #4f46e5, #047857);
       color-scheme: dark;
     }
 
@@ -121,7 +126,7 @@
     .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-strong); white-space: nowrap; }
     .logo-mark {
       width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
-      background: linear-gradient(135deg, #6366f1, #22c55e); color: #fff; font-size: 13px; font-weight: 800;
+      background: var(--brand-grad); color: #fff; font-size: 13px; font-weight: 800;
     }
     .nav-links { display: flex; align-items: center; gap: 4px; }
     .nav-links a { padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--muted); transition: color 0.2s, background 0.2s; }
@@ -135,6 +140,10 @@
     }
     .icon-btn:hover { background: var(--surface-2); }
     .icon-btn svg { width: 18px; height: 18px; }
+    .menu-btn { display: none; }
+    .menu-btn .icon-close { display: none; }
+    nav.open .menu-btn .icon-close { display: block; }
+    nav.open .menu-btn .icon-open { display: none; }
     .theme-sun { display: none; }
     :root[data-theme="light"] .theme-sun { display: block; }
     :root[data-theme="light"] .theme-moon { display: none; }
@@ -146,7 +155,7 @@
       border: 1px solid transparent; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
     }
     .btn svg { width: 16px; height: 16px; }
-    .btn-primary { background: linear-gradient(135deg, #6366f1, #22c55e); color: #fff; }
+    .btn-primary { background: var(--brand-grad); color: #fff; }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3); }
     .btn-ghost { border-color: var(--border); color: var(--text-strong); background: var(--surface); }
     .btn-ghost:hover { background: var(--surface-2); transform: translateY(-2px); }
@@ -168,7 +177,7 @@
       font-size: clamp(32px, 5.4vw, 56px); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em;
       color: var(--text-strong); max-width: 860px; margin-bottom: 20px;
     }
-    .gradient-text { background: linear-gradient(135deg, #818cf8, #34d399); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .gradient-text { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .hero-sub { font-size: clamp(16px, 2vw, 18px); color: var(--muted); max-width: 680px; margin-bottom: 28px; }
     .hero-sub strong { color: var(--text-strong); font-weight: 600; }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 52px; }
@@ -222,8 +231,6 @@
     .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
     .text-link small { font-weight: 500; color: var(--muted); }
 
-    /* ---------- Minor project row ---------- */
-
     /* ---------- More apps ---------- */
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .filter {
@@ -239,6 +246,7 @@
     }
     .app-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
     .app-card[hidden] { display: none; }
+    .section-tight { padding-top: 24px; }
     .app-card .app-icon { width: 48px; height: 48px; border-radius: 12px; }
     .app-name { font-weight: 700; color: var(--text-strong); font-size: 15px; }
     .app-desc { font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
@@ -301,7 +309,15 @@
       .featured-grid { grid-template-columns: 1fr; }
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
       .stats { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
+      .menu-btn { display: grid; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 2px;
+        padding: 8px 16px 16px; background: var(--bg);
+        border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+      }
+      nav.open .nav-links { display: flex; }
+      .nav-links a { padding: 12px 14px; font-size: 16px; }
     }
     @media (max-width: 600px) {
       .container { padding: 0 16px; }
@@ -327,7 +343,7 @@
         <span class="logo-mark">RH</span>
         <span class="logo-name">Reinaldy Hermawan</span>
       </a>
-      <div class="nav-links">
+      <div class="nav-links" id="nav-links">
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
@@ -338,10 +354,14 @@
           <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm" href="assets/CV_25012026.pdf" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-          <span><span class="nav-cv-label">Download </span>CV</span>
+        <a class="btn btn-primary btn-sm" href="assets/cv.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+          <span><span class="nav-cv-label">View </span>CV</span>
         </a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </div>
     </div>
   </nav>
@@ -442,7 +462,7 @@
               <span class="chip">Jetpack Compose</span><span class="chip">MVI</span><span class="chip">Hilt</span><span class="chip">Navigation 3</span><span class="chip">SQLCipher</span><span class="chip">GitLab CI</span>
             </div>
             <div class="links">
-              <span class="text-link" style="color: var(--muted); cursor: default;">Store release coming soon</span>
+              <span class="badge badge-muted">Store release coming soon</span>
             </div>
           </article>
 
@@ -536,7 +556,7 @@
     </section>
 
     <!-- ================= More apps ================= -->
-    <section id="more-apps" style="padding-top: 24px;">
+    <section id="more-apps" class="section-tight">
       <div class="container">
         <div class="section-head reveal">
           <div class="section-kicker">// shipped apps</div>
@@ -755,7 +775,7 @@
             </a>
             <a class="btn btn-ghost" href="https://www.linkedin.com/in/aldyhermawan/" target="_blank" rel="noopener">LinkedIn</a>
             <a class="btn btn-ghost" href="https://github.com/aldyhermawan1" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn btn-ghost" href="assets/CV_25012026.pdf" download>Download CV</a>
+            <a class="btn btn-ghost" href="assets/cv.pdf" target="_blank" rel="noopener">View CV</a>
           </div>
         </div>
       </div>
@@ -779,6 +799,26 @@
         root.setAttribute('data-theme', next);
         try { localStorage.setItem('theme', next); } catch (e) {}
       });
+
+      // Mobile menu
+      var nav = document.querySelector('nav');
+      var menuBtn = document.getElementById('menu-toggle');
+      function setMenu(open) {
+        nav.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+      document.querySelectorAll('#nav-links a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+      });
+      document.addEventListener('click', function (e) {
+        if (nav.classList.contains('open') && !nav.contains(e.target)) setMenu(false);
+      });
+      window.matchMedia('(min-width: 901px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
 
       // App filters
       var filters = document.querySelectorAll('.filter');
